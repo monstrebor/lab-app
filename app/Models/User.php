@@ -219,4 +219,5 @@ class User extends Database
         $stmt = $this->conn->prepare($sql);
         return $stmt->execute($params);
     }
+    
 }

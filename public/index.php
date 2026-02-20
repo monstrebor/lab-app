@@ -12,6 +12,7 @@ require_once "../app/Controllers/AdminController.php";
 require_once "../app/Controllers/LaboratoryController.php";
 
 $url = $_GET['url'] ?? 'home';
+$action = $_GET['action'] ?? '';
 
 $publicRoutes = [
     'home',
@@ -37,59 +38,72 @@ if (Auth::check()) {
     $_SESSION['last_activity'] = time();
 }
 
-switch ($url) {
+switch (true) {
 
-    case 'home':
+    case $url === 'home':
         View::render("home", ['title' => 'Welcome | LAB-APP']);
         break;
 
-    case 'set-password':
+    case $url === 'set-password':
         (new AuthController)->setPassword();
         break;
 
-    case 'save-password':
+    case $url === 'save-password':
         (new AuthController)->savePassword();
         break;
 
-    case 'login':
+    case $url === 'login':
         (new AuthController)->login();
         break;
 
-    case 'dashboard':
+    case $url === 'dashboard':
         (new DashboardController)->index();
         break;
 
-    case 'logout':
+    case $url ==='logout':
         (new AuthController)->logout();
         break;
 
-    case 'session-expired':
+    case $url ==='session-expired':
         (new AuthController)->sessionExpired();
         break;
 
-    case 'user-index':
+    case $url === 'user-index':
         (new AdminController)->index();
         break;
 
-    case 'admin-users-create':
+    case $url === 'admin-users-create':
         (new AdminController)->create();
         break;
 
-    case 'admin-users-update':
+    case $url === 'admin-users-update':
         (new AdminController)->update();
         break;
 
-    case 'admin-users-delete':
+    case $url === 'admin-users-delete':
         (new AdminController)->delete();
         break;
 
-    case 'admin-users-activate':
+    case $url === 'admin-users-activate':
         (new AdminController)->activate();
         break;
 
-    case 'laboratory-index':
+    case $url === 'laboratory-index':
         (new LaboratoryController)->index();
         break;
+
+    case $action === 'laboratory-store':
+        (new LaboratoryController)->store();
+        break;
+
+    case $action === 'laboratory-update':
+        (new LaboratoryController)->update();
+        break;
+
+    case $url === 'laboratory-index' || $action === 'laboratory-index':
+        (new LaboratoryController)->index();
+        break;
+
 
     default:
         View::render("error", ['title' => '404 Not Found | SEMSYS']);

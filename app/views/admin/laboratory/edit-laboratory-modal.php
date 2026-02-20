@@ -7,9 +7,9 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="edit-laboratory.php" method="POST">
+            <form action="index.php?action=laboratory-update" method="POST">
                 <input type="hidden" name="lab_id" value="<?php echo $lab['id']; ?>">
-                
+
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="name">Name</label>
@@ -17,7 +17,7 @@
                     </div>
                     <div class="form-group">
                         <label for="assigned">Assigned</label>
-                        <input type="text" class="form-control" name="assigned" value="<?php echo $lab['assigned']; ?>" required>
+                        <input type="text" class="form-control" name="assigned" value="<?php echo $lab['assigned_name']; ?>" required>
                     </div>
                     <div class="form-group">
                         <label for="location">Location</label>

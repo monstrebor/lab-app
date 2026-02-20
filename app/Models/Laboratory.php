@@ -12,7 +12,13 @@ class Laboratory
 
     public function getAll($limit, $offset)
     {
-        $sql = "SELECT * FROM laboratories LIMIT :limit OFFSET :offset";
+        $sql = "
+        SELECT l.*, u.name AS assigned_name
+        FROM laboratories l
+        LEFT JOIN users u ON l.assigned_user_id = u.id
+        LIMIT :limit OFFSET :offset
+    ";
+
         $stmt = $this->db->prepare($sql);
         $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
         $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
@@ -40,4 +46,3 @@ class Laboratory
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
-?>

@@ -8,6 +8,7 @@
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createLaboratoryModal">➕ Create</button>
         </div>
         <div class="overflow-x-auto bg-white shadow-xl rounded-lg border border-gray-200">
+            <?php require_once __DIR__ . '/../../partials/notif.php'; ?>
             <table class="min-w-full table-auto border-collapse">
                 <thead class="bg-blue-100 uppercase font-bold text-lg">
                     <tr>
@@ -24,7 +25,7 @@
                     <?php foreach ($data['laboratories'] as $lab): ?>
                         <tr class="border-b hover:bg-gray-50">
                             <td class="px-4 py-3 text-sm"><?php echo $lab['name']; ?></td>
-                            <td class="px-4 py-3 text-sm"><?php echo $lab['assigned']; ?></td>
+                            <td><?php echo htmlspecialchars($lab['assigned_name'] ?? 'Not Assigned'); ?></td>
                             <td class="px-4 py-3 text-sm"><?php echo $lab['location']; ?></td>
                             <td class="px-4 py-3 text-sm"><?php echo $lab['capacity']; ?></td>
                             <td class="px-4 py-3 text-sm">
