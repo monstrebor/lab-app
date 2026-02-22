@@ -3,7 +3,7 @@ $userName = $_SESSION['user']['name'] ?? 'User';
 $initials = strtoupper(substr($userName, 0, 2));
 ?>
 
-<div class="flex">
+<div class="flex mt-2">
     <div class="w-10 h-10 bg-white text-center items-center rounded-full flex justify-center text-xl font-bold text-primary group-hover:flex hidden">
         <?php if (isset($_SESSION['user']['profile_image']) && $_SESSION['user']['profile_image'] !== ''): ?>
             <img src="<?= $_SESSION['user']['profile_image']; ?>" class="rounded-full w-full h-full object-cover" alt="User Image">

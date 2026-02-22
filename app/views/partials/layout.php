@@ -9,12 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="/hrmsys/public/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/lab-app/public/assets/bootstrap/css/bootstrap.min.css">
 
     <!--  Custom CSS -->
-    <link rel="stylesheet" href="/hrmsys/public/assets/css/partials.css">
-    <link rel="stylesheet" href="/hrmsys/public/assets/css/styles.css">
-    <link rel="stylesheet" href="/hrmsys/public/assets/css/login.css">
+    <link rel="stylesheet" href="/lab-app/public/assets/css/partials.css">
+    <link rel="stylesheet" href="/lab-app/public/assets/css/styles.css">
+    <link rel="stylesheet" href="/lab-app/public/assets/css/login.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 

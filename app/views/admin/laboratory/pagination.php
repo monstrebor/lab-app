@@ -1,15 +1,38 @@
-<nav class="mt-6">
-    <ul class="pagination justify-content-center">
-        <li class="page-item <?php echo $data['currentPage'] == 1 ? 'disabled' : ''; ?>">
-            <a class="page-link" href="?url=laboratory/index&page=<?php echo $data['currentPage'] - 1; ?>">Previous</a>
+<?php
+$currentPage = $currentLabPage;
+$totalPages  = $totalLabPages;
+$pageParam   = 'lab_page';
+?>
+
+<nav class="mt-4 flex justify-center text-xs" aria-label="Lab Pagination">
+    <ul class="inline-flex -space-x-px shadow-sm rounded-md overflow-hidden">
+
+        <!-- Previous -->
+        <li>
+            <a class="flex items-center px-3 py-1 border border-gray-300 bg-white text-gray-600 hover:bg-gray-100 transition-colors duration-200 <?= $currentPage <= 1 ? 'opacity-50 pointer-events-none' : '' ?>"
+               href="?url=laboratory-index&<?= $pageParam ?>=<?= max(1, $currentPage - 1) ?>">
+               <i class="fas fa-angle-left mr-1"></i> Previous
+            </a>
         </li>
-        <?php for ($i = 1; $i <= $data['totalPages']; $i++): ?>
-            <li class="page-item <?php echo $data['currentPage'] == $i ? 'active' : ''; ?>">
-                <a class="page-link" href="?url=laboratory/index&page=<?php echo $i; ?>"><?php echo $i; ?></a>
+
+        <!-- Page numbers -->
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+            <li>
+                <a class="px-3 py-1 border-t border-b border-gray-300 text-sm font-medium transition-colors duration-200
+                    <?= $currentPage == $i ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-gray-600 hover:bg-gray-50' ?>"
+                   href="?url=laboratory-index&<?= $pageParam ?>=<?= $i ?>">
+                    <?= $i ?>
+                </a>
             </li>
         <?php endfor; ?>
-        <li class="page-item <?php echo $data['currentPage'] == $data['totalPages'] ? 'disabled' : ''; ?>">
-            <a class="page-link" href="?url=laboratory/index&page=<?php echo $data['currentPage'] + 1; ?>">Next</a>
+
+        <!-- Next -->
+        <li>
+            <a class="flex items-center px-3 py-1 border border-gray-300 bg-white text-gray-600 hover:bg-gray-100 transition-colors duration-200 <?= $currentPage >= $totalPages ? 'opacity-50 pointer-events-none' : '' ?>"
+               href="?url=laboratory-index&<?= $pageParam ?>=<?= min($totalPages, $currentPage + 1) ?>">
+               Next <i class="fas fa-angle-right ml-1"></i>
+            </a>
         </li>
+
     </ul>
 </nav>

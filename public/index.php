@@ -10,14 +10,13 @@ require_once "../app/Controllers/AuthController.php";
 require_once "../app/Controllers/DashboardController.php";
 require_once "../app/Controllers/AdminController.php";
 require_once "../app/Controllers/LaboratoryController.php";
+require_once "../app/Controllers/EquipmentController.php";
 
 $url = $_GET['url'] ?? 'home';
-$action = $_GET['action'] ?? '';
 
 $publicRoutes = [
     'home',
     'login',
-    'register',
     'session-expired'
 ];
 
@@ -60,11 +59,11 @@ switch (true) {
         (new DashboardController)->index();
         break;
 
-    case $url ==='logout':
+    case $url === 'logout':
         (new AuthController)->logout();
         break;
 
-    case $url ==='session-expired':
+    case $url === 'session-expired':
         (new AuthController)->sessionExpired();
         break;
 
@@ -92,20 +91,31 @@ switch (true) {
         (new LaboratoryController)->index();
         break;
 
-    case $action === 'laboratory-store':
-        (new LaboratoryController)->store();
+    case $url === 'admin-laboratory-store':
+        (new LaboratoryController)->create();
         break;
 
-    case $action === 'laboratory-update':
+    case $url === 'admin-laboratory-update':
         (new LaboratoryController)->update();
         break;
 
-    case $url === 'laboratory-index' || $action === 'laboratory-index':
-        (new LaboratoryController)->index();
+    case $url === 'admin-laboratory-delete':
+        (new LaboratoryController)->delete();
         break;
 
+    case $url === 'admin-equipment-store':
+        (new EquipmentController)->create();
+        break;
+
+    case $url === 'admin-equipment-update':
+        (new EquipmentController)->update();
+        break;
+
+    case $url === 'admin-equipment-delete':
+        (new EquipmentController)->delete();
+        break;
 
     default:
-        View::render("error", ['title' => '404 Not Found | SEMSYS']);
+        View::render("error", ['title' => '404 Not Found | LAB-APP']);
         break;
 }

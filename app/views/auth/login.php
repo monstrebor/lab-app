@@ -37,18 +37,11 @@
                         <?php endif; ?>
                     </div>
 
-                    <div class="d-grid mt-4">
-                        <button class="btn btn-primary btn-lg">Login</button>
+                    <div class="w-full flex justify-center mt-4">
+                        <button class="w-1/2 btn btn-primary btn-lg">Login</button>
                     </div>
                 </form>
 
-            </div>
-
-            <div class="card-footer text-center bg-white border-0 pb-4">
-                <span class="text-muted">Don't have an account?</span>
-                <a href="index.php?url=register" class="fw-semibold text-decoration-none">
-                    Register here
-                </a>
             </div>
         </div>
 
